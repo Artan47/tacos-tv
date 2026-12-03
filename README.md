@@ -1,3 +1,9 @@
+> ⚠️ **Adresse remplacée (03.12.2026).** Les écrans affichent désormais le menu à jour sur
+> `https://tacosfactory.ch/ecrans/tvN/?rot=0&canva=0` (dépôt `safisaf5/tacosfactoryprod`,
+> dossier `public/ecrans/`). Les pages `tv1/` à `tv4/` et la page d'accueil de ce site
+> **redirigent** vers cette adresse (en gardant `rot`, `debug`…), pour qu'un écran encore
+> réglé sur `ecrans.tacosfactory.ch` n'affiche plus l'ancien menu du 15.11.2026.
+
 # Écrans TV – The Tacos Factory
 
 Une page par TV : `tv1/` … `tv4/`. La page d'accueil montre les 4 écrans en direct.

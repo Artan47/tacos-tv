@@ -2,14 +2,33 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TV3</title>
-<style>
-html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
-#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:50% 50%;background:#000;overflow:hidden}
-#stage>img,#stage>video,#stage>iframe{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;margin:0;object-fit:cover;display:block}
-#stage>.layer{opacity:0;transition:opacity .6s}
-#stage>iframe{background:#000;pointer-events:none}
-</style></head>
-<body data-tv="tv3">
-<div id="stage"><img id="bg" src="../media/tv3.png" alt=""></div>
-<script src="../player.js?b=6"></script>
+<!-- Cette adresse (ecrans.tacosfactory.ch) n'est plus utilisée depuis le 17.11.2026 :
+     les écrans affichent le menu à jour sur tacosfactory.ch/ecrans/. Redirection
+     automatique, en gardant les réglages de l'adresse (rot, debug…). -->
+<meta http-equiv="refresh" content="5;url=https://tacosfactory.ch/ecrans/tv3/?rot=0&canva=0">
+<style>html,body{margin:0;height:100%;background:#000;color:#888;font:16px sans-serif}p{position:absolute;bottom:20px;left:20px}</style>
+</head>
+<body>
+<p>Chargement du menu…</p>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  p.delete('r');                       // paramètre interne de l'ancien lecteur
+  if (!p.has('canva')) p.set('canva', '0');   // les écrans affichent le PNG net (voir mode d'emploi)
+  var q = p.toString();
+  var cible = 'https://tacosfactory.ch/ecrans/tv3/' + (q ? '?' + q : '');
+  function partir() { location.replace(cible); }
+  // L'ancien cache local (service worker) n'a plus lieu d'être sur cette adresse.
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations()
+        .then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); })
+        .then(partir, partir);
+      setTimeout(partir, 2000);
+      return;
+    }
+  } catch (e) {}
+  partir();
+})();
+</script>
 </body></html>
